@@ -1,0 +1,42 @@
+/* v8.25 — product details: photo is back. Delete this file + its <link> (and restore the 2 lines in noimg.css) to remove it. */
+#pm .pmi{display:grid;place-items:center;background:var(--pbg,linear-gradient(160deg,#eee3d3,#e0cfb8));overflow:hidden}
+:root[data-theme="dark"] #pm .pmi{background:var(--pbg,linear-gradient(160deg,#3a2c22,#2a1f18))}
+#pm .pmi img{width:100%;height:100%;display:block}
+#pm .pmi img.cv{object-fit:cover}
+#pm .pmi img.ct{object-fit:contain;padding:7%}
+#pm .pmi .ph{display:grid;place-items:center;width:100%;height:100%;color:var(--accent-ink);opacity:.28}
+#pm .pmi .ph svg{width:26%;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pm .pmt{align-items:center}
+@media(min-width:901px){#pm .pmt{grid-template-columns:1.1fr 1fr;max-width:1300px}#pm .pmi{height:min(78dvh,760px)}}
+@media(max-width:900px){#pm .pmt{grid-template-columns:1fr}#pm .pmi{height:46dvh;border-radius:22px}}
+
+/* v8.26 — product shown in full on the details page. The photo is centred inside the frame at its own aspect ratio and
+   only ever scaled DOWN to fit (max 96% of width and height), so nothing is cropped. For the dark photos (frame colour #100b08 = the
+   photo's own background) the photo edges are feathered into the frame, so no rectangle shows. No hover zoom here (it re-cropped the photo). */
+#pm .pmi img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:96%;max-height:96%;padding:0;box-sizing:border-box;object-fit:contain;translate:none!important;scale:1}
+#pm .pmi[style*="#100b08"] img{-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+#pm .pmi:hover img{transform:none}
+@media(max-width:900px){#pm .pmi{height:min(62dvh,540px);max-height:none;min-height:0}}
+
+/* v8.30 — wide combo photos (drink + sandwich): stay clear of the previous/next arrows, still shown in full */
+#pm .pmi img[src*="-combo"],#pm .pmi img[src*="-sandwich"]{max-width:80%}
+@media(max-width:900px){#pm .pmi img[src*="-combo"],#pm .pmi img[src*="-sandwich"]{max-width:92%}}
+
+/* v8.43 — Cream Hot Chocolate on the details page: full height of the frame (see css/cards.css) */
+#pm .pmi img.ct[alt="Cream Hot Chocolate"]{padding:0;inset:0 0 0 0;margin:auto;width:auto;height:100%;max-width:100%;max-height:100%;object-position:50% 100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+
+/* v8.46 — Chocolate Coffee Cup on the details page: same crop as on the card (sleeve cut at the photo's top + right edges),
+   so the photo is pinned to the frame's top-right corner and fills it with no padding (see css/cards.css).
+   On phones the frame takes the photo's own proportions so there is no empty band under the plate. */
+#pm .pmi img.ct[alt="Chocolate Coffee Cup"]{padding:0;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:100% 0}
+@media(max-width:900px){#pm .pmi:has(img[alt="Chocolate Coffee Cup"]){height:auto;aspect-ratio:1193/1139}}
+
+/* v8.59 — details page action row: smaller, even capsules.
+   Row 1 (quantity + add to cart) = 44px tall; row 2 (Favorites / Share) = 34px tall. Same 1px outline on all of them. */
+#pm .pa{gap:10px;margin-top:6px;align-items:center}
+#pm .pa .qty{height:44px;padding:0 6px;gap:6px;border-width:1px;font-size:.95rem;flex:none}
+#pm .pa .qty button{width:30px;height:30px;border-width:1px;font-size:1rem;line-height:1;padding:0;display:grid;place-items:center}
+#pm .pa .qty span{min-width:20px;text-align:center}
+#pm .pa .btn{flex:1 1 auto;max-width:260px;height:44px;padding:0 20px;font-size:.95rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+#pm .pt{gap:8px;flex-wrap:wrap}
+#pm .pt button{height:34px;padding:0 14px;border-width:1px;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:6px}

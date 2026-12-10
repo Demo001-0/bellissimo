@@ -1,0 +1,52 @@
+/* v8.64 — creative UI layer: drifting aurora light, bean / heart bursts, circular dark-mode reveal, glass toast.
+   Delete this file + js/ui2.js (and their 2 includes in index.html) to remove. */
+
+/* 1) aurora: three soft colour glows drifting slowly behind the page (only shows where sections are transparent) */
+html::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.6;
+ background:radial-gradient(38% 34% at 18% 22%,rgba(217,165,116,.38),transparent 70%),radial-gradient(34% 38% at 82% 30%,rgba(183,201,142,.30),transparent 70%),radial-gradient(44% 38% at 58% 86%,rgba(221,163,180,.28),transparent 70%);
+ animation:aur 26s ease-in-out infinite alternate;will-change:transform}
+:root[data-theme="dark"]::before{opacity:.32}
+@keyframes aur{to{transform:translate3d(4%,6%,0) rotate(9deg) scale(1.1)}}
+
+/* 2) bursts (spawned by js/ui2.js) */
+.fx-p{position:fixed;z-index:2000;pointer-events:none;will-change:transform,opacity}
+.fx-b{width:9px;height:13px;border-radius:50%;background:linear-gradient(135deg,#7a4a2c,#3c2214);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.fx-b::after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:1.5px;margin-left:-.75px;border-radius:2px;background:rgba(0,0,0,.45)}
+.fx-h{font-size:15px;line-height:1;color:#d1344a}.fx-h::before{content:"♥"}
+
+/* 3) dark / light switch: the new theme grows from the button as a circle (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+
+/* 4) toast: glass card with a gold edge instead of a capsule */
+#toast{border-radius:14px;padding:12px 20px 12px 16px;background:color-mix(in srgb,var(--brand) 88%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.14);border-inline-start:3px solid var(--gold);box-shadow:0 16px 40px -12px rgba(20,8,5,.55);display:flex;align-items:center;gap:10px;transition:opacity .3s,transform .45s cubic-bezier(.2,1.2,.3,1)}
+#toast::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--brand);background:var(--gold)}
+
+@media(prefers-reduced-motion:reduce){html::before{animation:none}.fx-p{display:none}}
+
+/* v8.68 — header: no empty gap on phones (the pill wraps its content like on desktop) + redesigned cart button */
+@media(max-width:760px){
+header{width:max-content;max-width:calc(100% - 24px);gap:12px}
+header .acts{margin-inline-start:0}
+}
+/* cart button = same glass circle as the search / language / theme buttons next to it (32px, white icon) */
+header .cartbtn{width:32px;height:32px;margin-inline-end:2px;border-radius:50%;color:inherit!important;background:rgba(255,255,255,.14)!important;box-shadow:none!important;transition:background .2s,scale .22s cubic-bezier(.3,1.4,.5,1)}
+header .cartbtn:hover,header .cartbtn:focus-visible{background:rgba(255,255,255,.26)!important;color:inherit!important}
+header .cartbtn .ic{width:17px;height:17px}
+header .cartbtn #cnt{top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;font-size:.66rem;background:var(--gold);color:var(--brand);border:2px solid var(--hb,var(--brand));transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+header .cartbtn[data-n="0"] #cnt{transform:scale(0);opacity:0}
+@media(max-width:380px){header .cartbtn{width:34px;height:34px}}
+@media(max-width:340px){header .cartbtn{width:30px;height:30px}}
+
+/* v8.69 — header nav: inactive links (text + icon) use the same colours as the active one (white text, gold icon).
+   The active link is still marked by its underline and filled icon. To go back, delete this block. */
+header .dnav a,header .dnav button{color:var(--on)}
+header .dnav a .ic,header .dnav button .ic{color:var(--gold)}
+
+/* v8.70 — nav link names turn the colour of their underline (gold) while you hover them */
+header .dnav a:hover,header .dnav button:hover,header .dnav [aria-current]:hover{color:var(--gold)}
+
+/* v8.71 — header brand: the script "Bellissimo" sat higher than the round logo (its glyphs carry empty space below the baseline).
+   Centre the row and nudge the name down by a fraction of its own size so it stays aligned at every screen size. */
+header .brand{align-items:center}
+header .brandname{line-height:1;position:relative;top:.12em}

@@ -1,0 +1,12 @@
+/* v8.22 — product photos removed everywhere except the hero (hero keeps assets/products/hero-*.png + assets/sheets/*).
+   The IMG map in js/app.js is kept only as the whitelist of which products are listed. Delete this file to restyle. */
+/* shop cards: slim tinted strip that still holds the tag / favourite / share buttons */
+.p .pic{height:64px;aspect-ratio:auto}
+/* category cards use the .c-<cat> gradients from style.css instead of photos */
+/* summer banner: copy only, centered */
+.sale{grid-template-columns:1fr;text-align:center;justify-items:center}
+.sale h2::after,.sale p{margin-inline:auto}
+/* cart rows: no thumbnail */
+#items .th{display:none}
+/* product quick view: single centered column */
+/* v8.25: product details shows the photo again (see css/detail.css) */

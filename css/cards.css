@@ -1,0 +1,94 @@
+/* v8.24 — product cards like the Bellissimo app: big photo area, heart + share on one corner, "New" pill on the other,
+   name, price, round bronze "+" button. Photos come from PHOTO in js/data.js; products without one show an empty placeholder.
+   Delete this file (and its <link>) to go back to the v8.23 cards. */
+.p{background:#fdf6ee;border:0;border-radius:30px;box-shadow:0 8px 24px rgba(92,58,30,.10)}
+.p:hover{box-shadow:0 18px 38px rgba(92,58,30,.20)}
+:root[data-theme="dark"] .p{background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+
+/* photo area */
+.p .pic{height:auto;aspect-ratio:1/1.02;background:var(--pbg,linear-gradient(160deg,#eee3d3,#e0cfb8));border-radius:0}
+:root[data-theme="dark"] .p .pic{background:var(--pbg,linear-gradient(160deg,#3a2c22,#2f241c))}
+.p .pic img{width:100%;height:100%;object-fit:contain;padding:9% 12% 5%;scale:1;transition:transform .5s}
+.p:hover .pic img{transform:scale(1.05)}
+.p .ph{display:grid;place-items:center;width:100%;height:100%;color:var(--accent-ink);opacity:.28}
+.p .ph svg{width:34%;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.p .qv{display:none}
+
+/* badges: hearts on one corner, "New" on the other */
+.p .tag{inset:14px 14px auto auto;background:#5b6b73;color:#fff;font-weight:600;font-size:.92rem;line-height:1.5;padding:3px 15px;border-radius:999px}
+:root[data-theme="dark"] .p .tag{background:#7d8d95;color:#fff}
+.p .fav{inset:14px auto auto 14px;width:38px;height:38px;background:rgba(112,104,98,.58);color:#fff}
+.p .fav.sh{inset:14px auto auto 60px}
+.p .fav svg{width:17px;height:17px}
+.p .fav[aria-pressed=true]{background:rgba(255,255,255,.95);color:#d1344a}
+
+/* text + price row */
+.p .pb{padding:20px 26px 24px;gap:10px}
+.p .pb h3{font-size:clamp(1.02rem,1.1vw,1.2rem);font-weight:600;line-height:1.3;color:var(--ink)}
+.p .pb .d{display:none}
+.p .buy{padding-top:12px;align-items:center}
+.p .pz b{font-size:clamp(1.05rem,1.2vw,1.3rem);font-weight:700;color:var(--ink)}
+
+/* round bronze "+" */
+.p .add{position:relative;width:52px;height:52px;font-size:0;border-radius:50%;background:linear-gradient(145deg,#c99a68,#8f5a2e);box-shadow:0 6px 14px rgba(133,72,26,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.p .add::before,.p .add::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2.6px;margin:-1.3px 0 0 -10px;border-radius:2px;background:#fff}
+.p .add::after{transform:rotate(90deg)}
+
+@media(max-width:900px){
+.p{border-radius:22px}
+.p .pic{aspect-ratio:1/1}
+.p .tag{inset:9px 9px auto auto;font-size:.68rem;padding:2px 10px}
+.p .fav{inset:9px auto auto 9px;width:30px;height:30px}
+.p .fav.sh{inset:9px auto auto 44px}
+.p .fav svg{width:14px;height:14px}
+.p .pb{padding:12px 14px 14px;gap:6px}
+.p .pb h3{font-size:.9rem}
+.p .pz b{font-size:.98rem}
+.p .add{width:38px;height:38px}
+.p .add::before,.p .add::after{width:15px;height:2.4px;margin:-1.2px 0 0 -7.5px}
+}
+/* mobile.css clips .buy (ripple) — let the "+" shadow show */
+.p .buy{overflow:visible}
+
+/* v8.26 — product shown in full on the card. The photo is now laid over the whole photo area (position:absolute) so
+   height:100% really is the area's height (before, it grew to the photo's own height and the bottom of the cup was cut),
+   the scroll-parallax shift from shams.js is switched off for card photos, and the hover zoom is small enough to stay inside the padding. */
+.p .pic img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;object-fit:contain;object-position:center;padding:7% 10% 6%;translate:none!important;scale:1}
+.p:hover .pic img{transform:scale(1.03)}
+@media(max-width:900px){.p .pic img{padding:18% 8% 6%}}
+
+/* v8.37 — "world of Bellissimo" grid: every photo shown in full (no crop, zoom or parallax). --lbg = tile backdrop (index.html). */
+#look .lk{background:var(--lbg,var(--line))}
+#look .lk img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;scale:1;translate:none!important;transform:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+#look .lk.cut img{inset:4% 0 17%;max-width:94%;max-height:79%;-webkit-mask-image:none;mask-image:none}
+@media(max-width:600px){#look .lk-grid{grid-template-columns:1fr;grid-auto-rows:auto}#look .lk{grid-column:auto;aspect-ratio:4/3}#look .lk.t1{aspect-ratio:4/5}}
+
+/* v8.43 — Cream Hot Chocolate: the cut-out is a crop of a bigger scene (stream enters at the top, hand leaves at the bottom),
+   so it fills the frame top-to-bottom with no padding: the stream starts at the frame's top edge and the hand ends at its bottom edge.
+   The side edges are feathered so no rectangle shows. */
+.p .pic img[alt="Cream Hot Chocolate"]{padding:0;object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.p:hover .pic img[alt="Cream Hot Chocolate"]{transform:none}
+
+/* v8.46 — Chocolate Coffee Cup: the cut-out is a crop of a bigger scene — the sleeve runs off the photo's TOP and RIGHT edges.
+   With the normal padding those two cut edges floated inside the card as hard lines. So the photo is anchored to the top-right corner
+   with no padding on those sides: the sleeve now leaves the card exactly where the photo was cropped. Only the left side keeps room
+   (for the heart / share buttons) and the free space ends up below the plate. */
+.p .pic img[alt="Chocolate Coffee Cup"]{padding:0 0 0 12%;object-fit:contain;object-position:100% 0}
+.p:hover .pic img[alt="Chocolate Coffee Cup"]{transform:none}
+@media(max-width:900px){.p .pic img[alt="Chocolate Coffee Cup"]{padding:0 0 0 10%}}
+
+/* v8.65 — the "21 items in 5 categories…" line is gone from the shop overview; an empty #res takes no space */
+#res:empty{display:none}
+
+/* v8.66 — shop toolbar (search / sort / favourites): flat rectangles instead of capsules, one height, 1px outlines. */
+.tools{gap:10px}
+.tools input,.dd-b,#favtog{min-height:46px;border-width:1px;border-radius:10px;background-color:var(--card)}
+.tools input{padding:10px 16px;padding-inline-start:44px;background-repeat:no-repeat;background-size:18px;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2385481a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>")}
+html[dir=ltr] .tools input{background-position:15px 50%}html[dir=rtl] .tools input{background-position:calc(100% - 15px) 50%}
+.dd-b{padding:10px 14px 10px 16px}
+#favtog{padding:10px 16px;font-weight:600}
+.dd-m{border-radius:12px;padding:5px}.dd-o{border-radius:8px}
+
+/* v8.67 — no item counts on the category tabs (All / New Summer / Cold ...) */
+#tabs button i{display:none}

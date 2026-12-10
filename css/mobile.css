@@ -1,0 +1,30 @@
+/* v8.14 — Mobile motion layer (phones / touch only). Delete this file + js/mobile.js (and the 2 includes) to remove.
+   Uses the individual `translate` / `scale` properties so it never fights the existing `transform` animations. */
+@media(max-width:820px),(pointer:coarse){
+@media(prefers-reduced-motion:no-preference){
+/* 1) press feedback */
+.btn,.add,.buy,.fav,.chips button,.tabs button,.tg,.burger,.cartbtn,.mnav a,.mnav button,#beanTop,#grid .cc,#grid .row{transition:scale .22s cubic-bezier(.3,1.4,.5,1),filter .22s;-webkit-tap-highlight-color:transparent}
+.btn:active,.add:active,.buy:active,.fav:active,.chips button:active,.tabs button:active,.tg:active,.burger:active,.cartbtn:active,.mnav a:active,.mnav button:active,#beanTop:active{scale:.92}
+#grid .cc:active,#grid .row:active{scale:.975}
+/* 2) tap ripple */
+.btn,.add,.buy{position:relative;overflow:hidden}
+.m-rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;translate:-50% -50%;scale:0;animation:mrip .6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes mrip{to{scale:1;opacity:0}}
+/* 3) shop items rise in, staggered */
+.m-pre{opacity:0;translate:0 26px;scale:.97}
+.m-show{opacity:1;translate:0 0;scale:1;transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--d,0s),translate .7s cubic-bezier(.22,1,.36,1) var(--d,0s),scale .7s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+/* 4) product photos fade + settle once loaded */
+#grid img.m-img{opacity:0;scale:1.08;transition:opacity .6s,scale .9s cubic-bezier(.22,1,.36,1)}
+#grid img.m-img.ld{opacity:1;scale:1}
+/* 5) cart badge bump + hearts pop */
+.m-bump{animation:mbump .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mbump{0%{scale:1}35%{scale:1.5}100%{scale:1}}
+.fav.m-pop{animation:mpopf .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mpopf{0%{scale:1}40%{scale:1.35;rotate:-8deg}100%{scale:1;rotate:0deg}}
+/* 6) bottom-nav icon pops when its tab becomes active */
+.mnav [aria-current] .ic{animation:mnavp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mnavp{0%{scale:.7;translate:0 6px}60%{scale:1.2;translate:0 -3px}100%{scale:1;translate:0 0}}
+/* 7) the summer fan floats gently, and the sun halo breathes */
+.sale-show .sv[data-p="0"]{animation:mfloat 4.5s ease-in-out infinite alternate}
+@keyframes mfloat{to{translate:0 -8px}}
+}}

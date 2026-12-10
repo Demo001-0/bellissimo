@@ -1,0 +1,67 @@
+/* v8.60 — "Your order" drawer, redone: flat editorial look, NO capsules (square-ish corners, underline fields), NO scrollbars.
+   Loaded last. Delete this file + its <link> in index.html to go back to the old drawer. */
+
+/* sits above the floating header and dims it too (the header used to cut through the title) */
+.ov{z-index:400}
+#cart{z-index:410;width:min(440px,100%);border-radius:0;background:var(--card);box-shadow:0 0 60px rgba(20,8,5,.35)}
+
+/* no scrollbars: not in the drawer, and the page behind it is locked while it is open */
+#cart,#cart *{scrollbar-width:none;-ms-overflow-style:none}
+#cart::-webkit-scrollbar,#cart *::-webkit-scrollbar{display:none;width:0;height:0}
+html:has(#cart.open){overflow:hidden}
+
+/* header */
+#cart .ch{padding:22px 28px 18px;border-bottom:1px solid var(--line)}
+#cart .ch h2{font-size:1.7rem;line-height:1;letter-spacing:.06em}
+#cart #close{width:36px;height:36px;display:grid;place-items:center;border-radius:6px;font-size:1.25rem;color:var(--ink);opacity:.75;transition:opacity .2s,background .2s}
+#cart #close:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#cart #close:hover{opacity:1;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+
+/* items: plain rows with hairline dividers */
+#cart #items{padding:4px 28px;flex:1 1 auto}
+#cart #items li{align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+#cart #items li>div:nth-child(2){flex:1;min-width:0}
+#cart #items b{display:block;font-size:1.05rem;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+#cart #items small{margin-top:5px;font-size:.85rem;color:var(--muted);line-height:1.4}
+#cart #items .empty{color:var(--muted);padding:40px 0;text-align:center;border-bottom:0}
+
+/* quantity: three flat squares-in-a-row, no pill, no circles */
+#cart .qty{gap:0;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#cart .qty button{width:32px;height:32px;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:1.05rem;font-weight:500;display:grid;place-items:center;padding:0;transition:background .2s}
+#cart .qty button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#cart .qty span{min-width:30px;text-align:center;font-size:.95rem;font-weight:600;color:var(--ink)}
+
+/* form: underline fields instead of boxed inputs */
+#cart .cf{padding:6px 28px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);gap:0}
+#cart .cf input,#cart .cf textarea{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0 10px;font-size:1rem;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+#cart .cf textarea{padding-top:14px;min-height:0}
+#cart .cf input::placeholder,#cart .cf textarea::placeholder{color:var(--muted);opacity:.85}
+#cart .cf input:focus,#cart .cf textarea:focus{border-bottom-color:var(--accent-ink);box-shadow:0 1px 0 0 var(--accent-ink)}
+
+/* total + send */
+#cart .tot{margin:18px 0 14px;padding-top:2px;align-items:baseline;font-size:1.05rem}
+#cart .tot>span{color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+#cart .tot b{font-size:1.5rem;font-weight:600;color:var(--ink)}
+#cart #send{width:100%;height:52px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--card);font-size:1rem;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;justify-content:center}
+#cart #send::after{display:none}
+#cart #send:disabled{opacity:.35}
+#cart #clear{justify-self:center;margin-top:14px;padding:4px 8px;font-size:.88rem;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+#cart #clear:hover{color:var(--ink);border-bottom-color:currentColor}
+
+@media(max-width:480px){#cart .ch,#cart #items,#cart .cf{padding-inline:20px}}
+
+/* v8.61 — the order window opens in the CENTRE of the screen (was a side drawer) */
+html #cart,html[dir=ltr] #cart{
+  inset:0;margin:auto;left:0;right:0;top:0;bottom:0;
+  width:min(520px,calc(100% - 28px));height:fit-content;max-height:calc(100dvh - 40px);
+  padding-top:0;border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 80px -10px rgba(20,8,5,.55),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(18px) scale(.97);
+  transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
+html #cart.open,html[dir=ltr] #cart.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+/* the list only takes the room it needs (no empty gap); it scrolls quietly if the order is long */
+#cart #items{flex:0 1 auto;min-height:0;overflow-y:auto}
+#cart .cf{flex:none}
+@media(max-width:480px){html #cart,html[dir=ltr] #cart{width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:14px}}
+@media(prefers-reduced-motion:reduce){html #cart,html[dir=ltr] #cart{transition:none}}
