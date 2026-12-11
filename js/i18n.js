@@ -1,5 +1,5 @@
 /* Language switch (AR/EN). Arabic is the source text; EN maps it to English. Choice saved in localStorage; the switch reloads the page. */
-const LANG=(()=>{try{return localStorage.getItem('bc-lang')==='en'?'en':'ar'}catch(e){return'ar'}})();
+const LANG=(()=>{try{return localStorage.getItem('bc-lang')==='ar'?'ar':'en'}catch(e){return'en'}})();
 const EN={
 'القائمة الرئيسية':'Main menu','فتح سلة الطلب':'Open cart','بحث في المنيو':'Search the menu','تبديل الوضع الداكن':'Toggle dark mode','القائمة':'Menu','أبرز المنتجات':'Featured products','إعلانات':'Announcements','ابحث في المنيو…':'Search the menu…','الترتيب':'Sort','سلة الطلب':'Order cart','إغلاق':'Close','الاسم':'Name','رقم الموبايل':'Mobile number','العنوان بالتفصيل':'Full address','ملاحظات على الطلب (اختياري)':'Order notes (optional)','تفاصيل المنتج':'Product details',
 'بيليسيمو كوفي: قهوة، مشروبات باردة وساخنة، حلويات وسندوتشات طازجة. شوف المنيو واطلب ديليفري.':'Bellissimo Coffee: coffee, hot and cold drinks, desserts and fresh sandwiches. Browse the menu and order delivery.',
